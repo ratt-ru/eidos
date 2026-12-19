@@ -148,17 +148,17 @@ class Zernike(object):
             if self.ind:
                 if self.thresh: C, I = self.best_coeffs(self.coeffs, np.array(self.ind))
                 else: C, I = self.coeffs, self.ind
-                return np.sum(C[i] * self.zernikel(val, self.grid_rho, self.grid_phi)*self.grid_mask for (i, val) in enumerate(I))
+                return sum(C[i] * self.zernikel(val, self.grid_rho, self.grid_phi)*self.grid_mask for (i, val) in enumerate(I))
             else:
                 self.truncate(self.thresh)
-                return np.sum(val * self.zernikel(i, self.grid_rho, self.grid_phi)*self.grid_mask for (i, val) in enumerate(self.coeffs_trunc))
+                return sum(val * self.zernikel(i, self.grid_rho, self.grid_phi)*self.grid_mask for (i, val) in enumerate(self.coeffs_trunc))
 
         if 'both' in self.mode:
             self.decompose()
-            self.recon_full = np.sum(val * self.zernikel(i, self.grid_rho, self.grid_phi)*self.grid_mask for (i, val) in enumerate(self.coeffs))
+            self.recon_full = sum(val * self.zernikel(i, self.grid_rho, self.grid_phi)*self.grid_mask for (i, val) in enumerate(self.coeffs))
             self.res_full = (abs(self.img) - abs(self.recon_full))  * self.grid_mask
             self.truncate(self.thresh)
-            self.recon_trunc = np.sum(val * self.zernikel(i, self.grid_rho, self.grid_phi)*self.grid_mask for (i, val) in enumerate(self.coeffs_trunc))
+            self.recon_trunc = sum(val * self.zernikel(i, self.grid_rho, self.grid_phi)*self.grid_mask for (i, val) in enumerate(self.coeffs_trunc))
             self.res_trunc = (abs(self.img) - abs(self.recon_trunc)) * self.grid_mask
             self.diff_full_trunc = (self.recon_full - self.recon_trunc) * self.grid_mask
 
